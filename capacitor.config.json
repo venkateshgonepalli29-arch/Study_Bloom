@@ -1,0 +1,13 @@
+{
+  "appId": "com.studybloom.app",
+  "appName": "StudyBloom",
+  "webDir": "web",
+  "server": {
+    "url": "https://study-bloom-x4cs.onrender.com/",
+    "cleartext": false
+  },
+  "android": {
+    "backgroundColor": "#f6f4ee",
+    "allowMixedContent": false
+  }
+}
