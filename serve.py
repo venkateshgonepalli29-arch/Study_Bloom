@@ -531,10 +531,10 @@ class StudyBloomHandler(SimpleHTTPRequestHandler):
 
 
 def main() -> None:
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
+    port = int(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("PORT", "8080"))
     root = Path(__file__).resolve().parent
     handler = partial(StudyBloomHandler, root_dir=root)
-    server = ThreadingHTTPServer(("127.0.0.1", port), handler)
+    server = ThreadingHTTPServer(("0.0.0.0", port), handler)
     cfg = get_ai_config(root)
     status = f"configured ({cfg['text_models'][0]})" if cfg["api_key"] else "not configured (offline mode)"
     print(f"StudyBloom serving {root} at http://127.0.0.1:{port}/ [Gemini AI: {status}]", flush=True)

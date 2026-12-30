@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: studybloom
+    runtime: python
+    buildCommand: pip install --upgrade pip
+    startCommand: python serve.py
+    healthCheckPath: /api/tutor/status
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
