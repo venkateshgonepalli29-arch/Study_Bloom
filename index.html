@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f4ee" id="themeMeta">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="StudyBloom">
 <meta name="description" content="StudyBloom is an offline study planner, focus timer, local note tutor, and profile progression system that keeps every note and task inside your browser.">
 <meta property="og:title" content="StudyBloom — Plan calm study days">
 <meta property="og:description" content="One private workspace for daily tasks, a steady focus timer, offline note summaries, and profile progression.">
@@ -9472,6 +9476,11 @@ setInterval(()=>tick(), 1000);
 document.addEventListener("visibilitychange", ()=>{
   if(!document.hidden)tick();
 });
+if("serviceWorker" in navigator){
+  window.addEventListener("load", ()=>{
+    navigator.serviceWorker.register("/sw.js").catch(()=>{});
+  });
+}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>

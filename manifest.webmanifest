@@ -1,0 +1,19 @@
+{
+  "name": "StudyBloom",
+  "short_name": "StudyBloom",
+  "description": "A private study planner, focus timer, notes workspace, and Gemini AI tutor.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#1f644e",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/studybloom-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
