@@ -380,8 +380,11 @@ class StudyBloomHandler(SimpleHTTPRequestHandler):
         if not origin:
             return True
         parsed = urlsplit(origin)
-        host = (parsed.hostname or "").lower()
-        return host in ("127.0.0.1", "localhost", "::1")
+        origin_host = (parsed.hostname or "").lower()
+        request_host = (self.headers.get("Host") or "").split(":", 1)[0].lower()
+        if origin_host in ("127.0.0.1", "localhost", "::1"):
+            return True
+        return bool(origin_host and request_host and origin_host == request_host)
 
     def send_error(self, code: int, message: str | None = None, explain: str | None = None) -> None:
         if code == 404:
