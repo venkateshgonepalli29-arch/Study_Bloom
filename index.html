@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f4ee" id="themeMeta">
-<meta name="description" content="StudyBloom is an offline study planner, focus timer, local note tutor, and personal reward shop that keeps every note and task inside your browser.">
+<meta name="description" content="StudyBloom is an offline study planner, focus timer, local note tutor, and profile progression system that keeps every note and task inside your browser.">
 <meta property="og:title" content="StudyBloom — Plan calm study days">
-<meta property="og:description" content="One private workspace for daily tasks, a steady focus timer, offline note summaries, and personal rewards.">
+<meta property="og:description" content="One private workspace for daily tasks, a steady focus timer, offline note summaries, and profile progression.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="og-card.svg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="StudyBloom — Plan calm study days">
-<meta name="twitter:description" content="One private workspace for daily tasks, a steady focus timer, offline note summaries, and personal rewards.">
+<meta name="twitter:description" content="One private workspace for daily tasks, a steady focus timer, offline note summaries, and profile progression.">
 <meta name="twitter:image" content="og-card.svg">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://wmuwtvacqhjsdoloegfp.supabase.co wss://wmuwtvacqhjsdoloegfp.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
@@ -28,7 +28,7 @@
       "name": "Does StudyBloom need an internet connection?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Once the file is opened in your browser, every planner tool, focus timer, reward tracker, and offline note summary works without an internet connection."
+        "text": "No. Once the file is opened in your browser, every planner tool, focus timer, profile progression system, and offline note summary works without an internet connection."
       }
     },
     {
@@ -36,7 +36,7 @@
       "name": "Where are my profile, tasks, and notes stored?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "All account records, tasks, focus logs, notes, and reward claims are saved locally in your browser storage. Nothing is uploaded to an external server."
+        "text": "All account records, tasks, focus logs, notes, XP, and rank progression are saved locally in your browser storage. Nothing is uploaded to an external server."
       }
     },
     {
@@ -60,7 +60,7 @@
       "name": "Can two students use the same browser separately?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Each profile stores its own salted PBKDF2 password hash and keeps tasks, notes, progress charts, and rewards isolated under its own storage key."
+        "text": "Yes. Each profile stores its own salted PBKDF2 password hash and keeps tasks, notes, progress charts, XP, and rank progression isolated under its own storage key."
       }
     },
     {
@@ -76,7 +76,7 @@
       "name": "How do I back up or move my data to another computer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Select Export my data in the planner footer to download a JSON backup containing your tasks, daily logs, notes, achievements, and rewards."
+        "text": "Select Export my data in the planner footer to download a JSON backup containing your tasks, daily logs, notes, XP, and rank progression."
       }
     },
     {
@@ -1711,6 +1711,35 @@ body.auth-active .scroll-progress-bar{
 .hero-avatar-btn:hover:not(:disabled) .sb-avatar{
   transform:scale(1.04);
 }
+.profile-rank-badge{
+  position:absolute;
+  right:-7px;
+  bottom:-5px;
+  min-width:28px;
+  height:22px;
+  padding:0 6px;
+  border:2px solid var(--surface);
+  border-radius:999px;
+  display:grid;
+  place-items:center;
+  background:#6f7781;
+  color:#fff;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.03em;
+  line-height:1;
+  box-shadow:0 2px 6px rgba(20,25,22,.18);
+  pointer-events:none;
+  z-index:2;
+}
+.profile-rank-badge[data-rank="Bronze"]{background:#9a5f31}
+.profile-rank-badge[data-rank="Silver"]{background:#7f8792}
+.profile-rank-badge[data-rank="Gold"]{background:#b58a16}
+.profile-rank-badge[data-rank="Platinum"]{background:#4b8292}
+.profile-rank-badge[data-rank="Diamond"]{background:#3c84c5}
+.profile-rank-badge[data-rank="Heroic"]{background:#7557b8}
+.profile-rank-badge[data-rank="Master"]{background:#b24878}
+.profile-rank-badge[data-rank="Grand Master"]{background:#7a3c24}
 .hero-avatar-edit-dot{
   position:absolute;
   right:-2px;
@@ -1777,6 +1806,7 @@ body.auth-active .scroll-progress-bar{
   display:flex;
   align-items:center;
   gap:var(--sp-200);
+  position:relative;
   padding:var(--sp-100) var(--sp-200);
   border-radius:var(--r-16);
   border:1px solid var(--line);
@@ -2925,7 +2955,7 @@ input[type="checkbox"]:checked{animation:checkPop 300ms ease-out}
       <div class="landing-container">
         <div class="hero-copy">
           <h1 class="heading-1 hero-gradient-text hero-enter">Plan calm study days<br>Focus without burnout</h1>
-          <p class="title-2 hero-sub hero-enter delay-1">One private workspace for daily tasks, a steady focus timer, offline note summaries, and personal rewards. Everything stays inside your browser.</p>
+          <p class="title-2 hero-sub hero-enter delay-1">One private workspace for daily tasks, a steady focus timer, offline note summaries, and profile progression. Everything stays inside your browser.</p>
           <div class="hero-cta-group hero-enter delay-2">
             <button type="button" class="btn-primary button-md hero-cta-btn" data-open-auth="hero">
               <span>Open your planner</span>
@@ -2949,7 +2979,6 @@ input[type="checkbox"]:checked{animation:checkPop 300ms ease-out}
               <button type="button" class="preview-tab button-sm" role="tab" aria-selected="true" data-preview="planner">Planner</button>
               <button type="button" class="preview-tab button-sm" role="tab" aria-selected="false" data-preview="focus">Timer</button>
               <button type="button" class="preview-tab button-sm" role="tab" aria-selected="false" data-preview="notebook">Notes</button>
-              <button type="button" class="preview-tab button-sm" role="tab" aria-selected="false" data-preview="rewards">Rewards</button>
             </div>
             <span class="preview-badge caption-3">
               <svg width="14" height="14" aria-hidden="true"><use href="#icon-shield"/></svg>
@@ -3052,14 +3081,6 @@ input[type="checkbox"]:checked{animation:checkPop 300ms ease-out}
             <p class="body-3">Run Study, Work, or Break sessions from 1 to 300 minutes. Pause anytime, log completed minutes manually, and keep every credited minute intact after a refresh.</p>
           </article>
 
-          <article class="bento-card bento-narrow">
-            <div class="bento-icon" aria-hidden="true">
-              <svg width="20" height="20"><use href="#icon-star"/></svg>
-            </div>
-            <h3 class="heading-5">Reward consistency on your own terms</h3>
-            <p class="body-3">Spend earned stars in a personal reward shop you customize yourself, and unlock 8 achievements that celebrate real study habits rather than social leaderboards.</p>
-          </article>
-
           <article class="bento-card bento-wide is-sage">
             <div class="bento-icon" aria-hidden="true">
               <svg width="20" height="20"><use href="#icon-book"/></svg>
@@ -3099,8 +3120,8 @@ input[type="checkbox"]:checked{animation:checkPop 300ms ease-out}
 
           <article class="step-card">
             <div class="step-num mono title-4">03</div>
-            <h3 class="heading-5">Revise notes and claim rewards</h3>
-            <p class="body-3">Save notes in AI Notebook, run offline study tools before exams, track your last 7 days, and redeem earned stars for rewards you chose for yourself.</p>
+            <h3 class="heading-5">Revise notes and grow your profile</h3>
+            <p class="body-3">Save notes in AI Notebook, complete daily challenges, build your streak, earn XP, and unlock rank badges on your profile picture.</p>
           </article>
         </div>
       </div>
@@ -3285,11 +3306,9 @@ input[type="checkbox"]:checked{animation:checkPop 300ms ease-out}
       <nav aria-label="Workspace navigation">
         <button type="button" data-page="today" class="active" aria-current="page">Today</button>
         <button type="button" data-page="notes">AI Notebook</button>
-        <button type="button" data-page="rewards">Rewards</button>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="wallet" id="wallet"><svg width="16" height="16" aria-hidden="true"><use href="#icon-star"/></svg><span>0 stars</span></button>
         <button type="button" class="profile-btn" id="profileBtn" aria-label="Open profile details and picture editor" title="Profile details">
           <span class="sb-avatar is-sm shape-circle ring-subtle" id="headerAvatar" aria-hidden="true"></span>
           <span class="user-badge caption-1" id="userBadge"></span>
@@ -3315,6 +3334,7 @@ input[type="checkbox"]:checked{animation:checkPop 300ms ease-out}
           <div class="hero-profile-row">
             <button type="button" class="hero-avatar-btn" id="heroAvatarBtn" aria-label="Edit profile picture details" title="Edit profile picture">
               <span class="sb-avatar is-lg shape-circle ring-accent" id="heroAvatar"></span>
+              <span class="profile-rank-badge" id="heroRankBadge" aria-label="No rank badge"></span>
               <span class="hero-avatar-edit-dot" aria-hidden="true">
                 <svg width="12" height="12"><use href="#icon-camera"/></svg>
               </span>
@@ -3377,21 +3397,9 @@ input[type="checkbox"]:checked{animation:checkPop 300ms ease-out}
           <ul id="challenges"></ul>
         </article>
         <article class="card stack">
-          <h2 class="heading-6">Flashcards and mistakes</h2>
-          <small id="cardInfo"></small>
-          <p id="cardText" class="body-3"></p>
-          <div class="row">
-            <button type="button" class="accent-btn" id="cardMake">Make cards from my note</button>
-            <button type="button" class="soft" id="cardShow" hidden>Show answer</button>
-            <button type="button" class="soft" id="cardRight" hidden>I got it</button>
-            <button type="button" class="soft" id="cardWrong" hidden>I missed it</button>
-          </div>
-        </article>
-        <article class="card stack">
-          <h2 class="heading-6">Focus sounds and audio overview</h2>
+          <h2 class="heading-6">Focus sounds</h2>
           <div class="row">
             <button type="button" class="soft" id="ambient">Play rain sound</button>
-            <button type="button" class="soft" id="overview">Play note overview</button>
           </div>
         </article>
       </div>
@@ -3617,62 +3625,6 @@ input[type="checkbox"]:checked{animation:checkPop 300ms ease-out}
       </div>
     </section>
 
-    <!-- REWARDS -->
-    <section id="rewards" class="app-page" hidden>
-
-      <div class="hero">
-        <div>
-          <div class="eyebrow caption-3">Your reward balance</div>
-          <h1 class="heading-3" id="rewardBalance">0 stars</h1>
-          <p class="body-3">Earn 10 stars every day you achieve your target.</p>
-          <p class="body-6 mt" id="successfulDays"></p>
-        </div>
-        <div class="ring-panel">
-          <div class="svg-ring">
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <circle class="svg-ring-fill" cx="60" cy="60" r="50"/>
-            </svg>
-            <div class="svg-ring-label">
-              <svg width="36" height="36" style="color:var(--accent)" aria-hidden="true"><use href="#icon-star"/></svg>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid">
-        <article class="card">
-          <h2 class="heading-6">Achievements</h2>
-          <small id="badgeCount"></small>
-          <div class="badges" id="badges"></div>
-        </article>
-
-        <article class="card">
-          <h2 class="heading-6">Reward shop</h2>
-          <small>Spend your stars on rewards you choose for yourself.</small>
-          <div id="rewardShop" class="prize-list"></div>
-
-          <hr class="divider">
-
-          <h3 class="title-3">Create your own reward</h3>
-
-          <form id="rewardForm" class="stack mt">
-            <input id="rewardName" placeholder="e.g. A movie night" aria-label="Reward name" maxlength="80" required>
-
-            <label>
-              Star cost
-              <input id="rewardCost" type="number" min="1" max="10000" step="1" value="10" required>
-            </label>
-
-            <button type="submit" class="accent-btn">Add reward</button>
-          </form>
-
-          <hr class="divider">
-          <h3 class="title-3">Recently redeemed</h3>
-          <div id="redemptions" class="prize-list"></div>
-        </article>
-      </div>
-    </section>
-
     <footer>
       <small>Small improvements every day</small>
       <div class="row" style="gap:var(--sp-75)">
@@ -3749,7 +3701,7 @@ input[type="checkbox"]:checked{animation:checkPop 300ms ease-out}
 
       <p id="goalError" class="form-error caption-2" role="alert" hidden></p>
 
-      <small>Set either target to 0 to disable it. If both are enabled, complete both to earn your reward. Changes apply to today and future days.</small>
+      <small>Set either target to 0 to disable it. If both are enabled, complete both to complete today's challenge. Changes apply to today and future days.</small>
 
       <div class="row between">
         <button type="button" class="soft" data-close="goalDialog">Cancel</button>
@@ -3771,6 +3723,7 @@ input[type="checkbox"]:checked{animation:checkPop 300ms ease-out}
 
       <div class="profile-summary-banner">
         <div class="sb-avatar is-md shape-circle ring-accent" id="dialogSummaryAvatar" aria-hidden="true"></div>
+        <span class="profile-rank-badge" id="dialogRankBadge" aria-label="No rank badge"></span>
         <div class="profile-summary-copy">
           <strong class="title-3" id="dialogSummaryName"></strong>
           <span class="caption-4" style="color:var(--ink-secondary)" id="dialogSummarySub"></span>
@@ -3790,8 +3743,8 @@ input[type="checkbox"]:checked{animation:checkPop 300ms ease-out}
       <div id="profilePanelDetails" role="tabpanel" aria-labelledby="profileTabDetails" class="stack">
         <div class="profile-stats-bar" aria-label="Account study stats">
           <div class="profile-stat-pill">
-            <strong class="title-3 mono" id="statStars">0</strong>
-            <small>Stars</small>
+            <strong class="title-3 mono" id="statLevel">1</strong>
+            <small>Level</small>
           </div>
           <div class="profile-stat-pill">
             <strong class="title-3 mono" id="statStreak">0</strong>
@@ -3802,8 +3755,8 @@ input[type="checkbox"]:checked{animation:checkPop 300ms ease-out}
             <small>Tasks done</small>
           </div>
           <div class="profile-stat-pill">
-            <strong class="title-3 mono" id="statBadges">0/8</strong>
-            <small>Badges</small>
+            <strong class="title-3 mono" id="statXP">0</strong>
+            <small>XP</small>
           </div>
         </div>
 
@@ -4042,7 +3995,7 @@ input[type="checkbox"]:checked{animation:checkPop 300ms ease-out}
 <dialog id="privacyDialog">
   <h2 class="heading-5">Privacy policy</h2>
   <div class="legal-copy body-6">
-    <p>StudyBloom stores all profiles, hashed passwords, tasks, focus logs, notes, and rewards locally inside your browser using localStorage.</p>
+    <p>StudyBloom stores all profiles, hashed passwords, tasks, focus logs, notes, XP, and rank progression locally inside your browser using localStorage.</p>
     <p>No cookies, analytics scripts, external fonts, or cloud servers are used. Passwords are protected locally with salted PBKDF2 SHA256 hashing before saving.</p>
     <p>If you export a backup or calendar file, that file is created directly on your device and saved wherever you choose.</p>
   </div>
@@ -4086,8 +4039,8 @@ const MAX_AVATAR_FILE_BYTES = 10 * 1024 * 1024;
 const MAX_AVATAR_DATA_CHARS = 350000;
 const MAX_NOTE_ATTACHMENTS = 30;
 const MAX_NOTE_FILE_BYTES = 25 * 1024 * 1024;
-const MAX_EXTRACTED_CHARS = 1000000;
-const MAX_NOTE_BODY_CHARS = 1000000;
+const MAX_EXTRACTED_CHARS = 8000000;
+const MAX_NOTE_BODY_CHARS = 8000000;
 const MAX_LS_INLINE_TEXT = 40000;
 const MAX_LS_INLINE_IMG = 80000;
 const MAX_ATTACH_IMG_CHARS = 2600000;
@@ -4372,35 +4325,6 @@ const PREVIEW_VIEWS = {
         <span class="caption-5" style="color:var(--ink-muted)">Runs offline inside your browser</span>
       </div>
     </div>`,
-  rewards: `
-    <div class="preview-panel">
-      <div class="preview-panel-card">
-        <div class="row between">
-          <strong class="title-3">Personal reward shop</strong>
-          <span class="tag Personal">35 stars</span>
-        </div>
-        <div class="preview-task-row">
-          <span class="body-5">Enjoy your favorite music</span>
-          <span class="caption-3 mono" style="color:var(--warn-ink)">5 stars</span>
-        </div>
-        <div class="preview-task-row">
-          <span class="body-5">Movie night</span>
-          <span class="caption-3 mono" style="color:var(--warn-ink)">30 stars</span>
-        </div>
-      </div>
-      <div class="preview-ring-box">
-        <span class="title-4">Weekly consistency</span>
-        <div class="preview-mini-bars" aria-hidden="true">
-          <div class="preview-mini-col"><div class="preview-mini-track"><div class="preview-mini-fill" style="transform:scaleY(0.45)"></div></div><span class="caption-5">M</span></div>
-          <div class="preview-mini-col"><div class="preview-mini-track"><div class="preview-mini-fill" style="transform:scaleY(1)"></div></div><span class="caption-5">T</span></div>
-          <div class="preview-mini-col"><div class="preview-mini-track"><div class="preview-mini-fill" style="transform:scaleY(0.68)"></div></div><span class="caption-5">W</span></div>
-          <div class="preview-mini-col"><div class="preview-mini-track"><div class="preview-mini-fill" style="transform:scaleY(1)"></div></div><span class="caption-5">T</span></div>
-          <div class="preview-mini-col"><div class="preview-mini-track"><div class="preview-mini-fill" style="transform:scaleY(0.32)"></div></div><span class="caption-5">F</span></div>
-          <div class="preview-mini-col"><div class="preview-mini-track"><div class="preview-mini-fill" style="transform:scaleY(1)"></div></div><span class="caption-5">S</span></div>
-          <div class="preview-mini-col"><div class="preview-mini-track"><div class="preview-mini-fill" style="transform:scaleY(0.67)"></div></div><span class="caption-5">S</span></div>
-        </div>
-      </div>
-    </div>`
 };
 
 function setPreviewTab(name){
@@ -4418,13 +4342,13 @@ setPreviewTab("planner");
 
 // FAQ data (plain Q&A matching JSON-LD FAQPage)
 const FAQ_ITEMS = [
-  ["Does StudyBloom need an internet connection?", "No. Once opened in your browser, every planner tool, focus timer, reward tracker, and offline note summary works without an internet connection."],
-  ["Where are my profile, tasks, and notes stored?", "All account records, tasks, focus logs, notes, and reward claims are saved locally in your browser storage. Nothing is uploaded to an external server."],
+  ["Does StudyBloom need an internet connection?", "No. Once opened in your browser, every planner tool, focus timer, profile progression system, and offline note summary works without an internet connection."],
+  ["Where are my profile, tasks, and notes stored?", "All account records, tasks, focus logs, notes, XP, and rank progression are saved locally in your browser storage. Nothing is uploaded to an external server."],
   ["How does the offline AI Notebook work without a cloud API?", "Quick mode runs entirely in JavaScript using sentence ranking, plain wording substitution, blank quiz generation, and keyword search. If your browser supports local on device language models, StudyBloom lets you enable that optionally."],
   ["What happens if I reload the page during a focus session?", "StudyBloom saves active and paused timer states along with every credited minute. When you reload the page, your session resumes from where it left off."],
-  ["Can two students use the same browser separately?", "Yes. Each profile stores its own salted PBKDF2 password hash and keeps tasks, notes, progress charts, and rewards isolated under its own storage key."],
+  ["Can two students use the same browser separately?", "Yes. Each profile stores its own salted PBKDF2 password hash and keeps tasks, notes, progress charts, XP, and rank progression isolated under its own storage key."],
   ["How do reminders and calendar exports work?", "Add a time to any task to receive in app alerts and optional browser notifications while the tab stays open. You can also export future reminders as a standard .ics calendar file."],
-  ["How do I back up or move my data to another computer?", "Select Export my data in the planner footer to download a JSON backup containing your tasks, daily logs, notes, achievements, and rewards."],
+  ["How do I back up or move my data to another computer?", "Select Export my data in the planner footer to download a JSON backup containing your tasks, daily logs, notes, XP, and rank progression."],
   ["Does StudyBloom run smoothly on older phones and laptops?", "Yes. The entire site uses one compact HTML file with zero external scripts, no heavy video or blur loops, and GPU friendly transform and opacity animations that honor reduced motion settings."]
 ];
 
@@ -5397,6 +5321,8 @@ function renderProfileUI(){
   if(!currentUser)return;
   const p = sanitizeProfile(currentUser.profile);
   currentUser.profile = p;
+  const rank = profileRank();
+  const rankBadge = rank || "No rank";
 
   $("userBadge").textContent = currentUser.name;
   $("profileBtn").title = p.role
@@ -5405,6 +5331,12 @@ function renderProfileUI(){
 
   applyAvatar($("headerAvatar"), p.avatar, currentUser.name);
   applyAvatar($("heroAvatar"), p.avatar, currentUser.name);
+  [$("heroRankBadge"), $("dialogRankBadge")].forEach(el=>{
+    if(!el)return;
+    el.textContent = rankBadge;
+    el.dataset.rank = rank;
+    el.setAttribute("aria-label", rank ? `${rank} rank badge` : "No rank badge yet");
+  });
 
   $("heroProfileName").textContent = currentUser.name;
   $("heroProfileRole").textContent = p.role;
@@ -5865,11 +5797,11 @@ function openProfileDialog(initialTab = "details"){
   $("dialogMemberSince").textContent = `Member since ${memberDate}`;
 
   const totalTasks = Object.values(state.days).reduce((sum, d)=>sum + completed(d), 0);
-  const allBadges = badgeList();
-  $("statStars").textContent = String(balance());
+  const progressState = progression();
   $("statStreak").textContent = String(streak());
   $("statTasks").textContent = String(totalTasks);
-  $("statBadges").textContent = `${state.badges.length}/${allBadges.length}`;
+  $("statLevel").textContent = String(progressState.level);
+  $("statXP").textContent = String(progressState.xp);
 
   $("picStatus").textContent = p.avatar.dataUrl
     ? "Photo loaded locally. Edit framing, tone, shape, or caption anytime."
@@ -6196,7 +6128,7 @@ $("profileDialog").addEventListener("close", ()=>{
 // =========================================================
 
 function showPage(page){
-  for(const id of ["today","notes","rewards"]){
+  for(const id of ["today","notes"]){
     $(id).hidden = id !== page;
   }
   document.querySelectorAll("[data-page]").forEach(button=>{
@@ -6214,7 +6146,6 @@ document.querySelectorAll("[data-page]").forEach(button=>{
   button.addEventListener("click", ()=>showPage(button.dataset.page));
 });
 
-$("wallet").addEventListener("click", ()=>showPage("rewards"));
 $("openNotebook").addEventListener("click", ()=>showPage("notes"));
 
 // =========================================================
@@ -6260,50 +6191,44 @@ function streak(){
 
 function wins(){return Object.values(state.days).filter(d=>d.won).length}
 
-function balance(){
-  const spent = state.claims.reduce((sum,c)=>sum+c.cost,0);
-  return wins()*10 - spent;
+const RANKS = [
+  ["Bronze",1,1],
+  ["Silver",3,3],
+  ["Gold",7,7],
+  ["Platinum",14,14],
+  ["Diamond",30,30],
+  ["Heroic",60,60],
+  ["Master",100,100],
+  ["Grand Master",180,180]
+];
+
+function profileRank(){
+  const s = streak();
+  const c = wins();
+  let rank = "";
+  for(const [name,streakGoal,challengeGoal] of RANKS){
+    if(s >= streakGoal && c >= challengeGoal)rank = name;
+  }
+  return rank;
 }
 
-function badgeList(){
-  const days = Object.values(state.days);
-  const minutes = days.reduce((sum,d)=>sum+focused(d),0);
-  return [
-    ["First step","Complete your first task", days.some(d=>completed(d)>=1)],
-    ["Goal getter","Reach a daily target", wins()>=1],
-    ["Deep focus","Record 60 focus minutes", minutes>=60],
-    ["Life balance","Complete study and work on the same day", days.some(d=>{
-      const types = Object.values(d.done);
-      return types.includes("Study") && types.includes("Work");
-    })],
-    ["Consistency","Achieve a 3 day streak", streak()>=3],
-    ["Champion","Achieve a 7 day streak", streak()>=7],
-    ["Bookworm","Complete 25 tasks", days.reduce((sum,d)=>sum+completed(d),0)>=25],
-    ["Unstoppable","Reach your target on 30 days", wins()>=30]
-  ];
+function progression(){
+  let xp = 0;
+  Object.values(state.days).forEach(d=>{xp += focused(d) + completed(d)*10 + (d.won ? 50 : 0);});
+  const level = Math.floor(xp/200)+1;
+  return {xp, level, xpInLevel:xp%200};
 }
 
 function commit(){
   if(!currentUser)return;
   day();
-  let earned = 0;
   for(const d of Object.values(state.days)){
     if(!d.won && progress(d)===100){
       d.won = true;
-      earned += 10;
-    }
-  }
-  const unlocked = [];
-  for(const [name,description,achieved] of badgeList()){
-    if(achieved && !state.badges.includes(name)){
-      state.badges.push(name);
-      unlocked.push(name);
     }
   }
   save();
   render();
-  if(earned)toast(`Daily target reached. ${earned} stars added.`);
-  else if(unlocked.length)toast(`Achievement unlocked: ${unlocked.join(" · ")}.`);
 }
 
 function render(){
@@ -6325,22 +6250,18 @@ function render(){
     ? `${focused(d)}/${d.minuteTarget} focus minutes`
     : `${focused(d)} focus minutes`;
 
-  $("goalSummary").textContent = tasks+" · "+minutes+(d.won?" · Reward earned":"");
+  $("goalSummary").textContent = tasks+" · "+minutes+(d.won?" · Daily challenge complete":"");
 
   const offset = RING_CIRCUMFERENCE * (1 - value / 100);
   $("ringArc").setAttribute("stroke-dashoffset", String(offset.toFixed(2)));
   $("percentage").textContent = value+"%";
   $("streak").textContent = `${streak()} day streak`;
 
-  $("wallet").innerHTML =
-    '<svg width="16" height="16" aria-hidden="true"><use href="#icon-star"/></svg><span>'+balance()+" stars</span>";
-
   $("studyTime").textContent = d.Study+" min";
   $("workTime").textContent = d.Work+" min";
 
   renderTasks();
   renderChart();
-  renderRewards();
   paintTimer();
   renderNotificationButton();
   tagGlassButtons($("appShell"));
@@ -6733,75 +6654,6 @@ function tick(now=Date.now()){
   if(changed)commit();
   else paintTimer();
 }
-
-// =========================================================
-// REWARD SYSTEM
-// =========================================================
-
-function renderRewards(){
-  $("rewardBalance").textContent = `${balance()} stars`;
-  const totalWins = wins();
-  $("successfulDays").textContent = `${totalWins} ${totalWins===1?"successful day":"successful days"} · ${streak()} day streak`;
-  const badges = badgeList();
-  $("badgeCount").textContent = `${state.badges.length} of ${badges.length} unlocked`;
-
-  $("badges").innerHTML = badges.map(([name,description])=>{
-    const unlocked = state.badges.includes(name);
-    return `
-      <div class="badge ${unlocked?"":"locked"}">
-        <span class="badge-mark"><svg width="18" height="18" aria-hidden="true"><use href="#${unlocked?"icon-leaf":"icon-lock"}"/></svg></span>
-        <strong class="body-4">${escapeHtml(name)}</strong>
-        <small>${escapeHtml(description)}</small>
-        <small>${unlocked?"Unlocked":"Locked"}</small>
-      </div>`;
-  }).join("");
-
-  $("rewardShop").innerHTML = state.prizes.map((p,i)=>`
-    <div class="prize">
-      <strong class="body-5">${escapeHtml(p.name)}</strong>
-      <button type="button" class="small wallet" data-prize="${i}" aria-label="Redeem ${escapeHtml(p.name)} for ${p.cost} stars" ${balance()<p.cost?"disabled":""}>
-        <svg width="14" height="14" aria-hidden="true"><use href="#icon-star"/></svg>
-        <span class="mono">${p.cost}</span>
-      </button>
-    </div>`).join("");
-
-  $("redemptions").innerHTML = state.claims.length
-    ? state.claims.slice(-5).reverse().map(c=>`
-      <div class="prize">
-        <div class="grow">
-          <span class="body-5">${escapeHtml(c.name)}</span>
-          <small class="mono">${escapeHtml(c.date)}</small>
-        </div>
-        <strong class="caption-3 mono">${c.cost} stars</strong>
-      </div>`).join("")
-    : '<small>No rewards redeemed yet.</small>';
-}
-
-$("rewardShop").onclick = async event=>{
-  const button = event.target.closest("[data-prize]");
-  if(!button)return;
-  const index = Number(button.dataset.prize);
-  const prize = Number.isInteger(index) ? state.prizes[index] : null;
-  if(!prize || balance()<prize.cost)return;
-  const ok = await askConfirm("Redeem reward", `Spend ${prize.cost} stars on "${prize.name}"?`, "Redeem");
-  if(ok){
-    state.claims.push({...prize,date:today});
-    commit();
-    toast("Reward redeemed.");
-  }
-};
-
-$("rewardForm").onsubmit = event=>{
-  event.preventDefault();
-  const name = $("rewardName").value.trim().slice(0,80);
-  const cost = Math.floor(Number($("rewardCost").value));
-  if(!name || !Number.isFinite(cost) || cost < 1 || cost > 10000)return;
-  state.prizes.push({name,cost});
-  $("rewardName").value = "";
-  $("rewardCost").value = "10";
-  commit();
-  toast("Personal reward added.");
-};
 
 // =========================================================
 // NOTEBOOK & OFFLINE TUTOR
@@ -9056,10 +8908,37 @@ const visionModelOptions = {
 
 let aiReady = false;
 let aiVisionReady = false;
+let cloudAIReady = false;
+let cloudAIStatus = null;
+
+async function checkCloudAI(){
+  try{
+    const response = await fetch("/api/tutor/status", {cache:"no-store"});
+    if(!response.ok)return;
+    cloudAIStatus = await response.json();
+    cloudAIReady = Boolean(cloudAIStatus.configured);
+  }catch(error){
+    cloudAIReady = false;
+  }
+}
+
+async function generateCloudAnswer(text, tool, question, signal, images=[]){
+  const response = await fetch("/api/tutor", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    signal,
+    body:JSON.stringify({text, tool, question, images:images.map(image=>image.dataUrl)})
+  });
+  const payload = await response.json().catch(()=>({}));
+  if(!response.ok || !payload.ok)throw new Error(payload.error || "Cloud AI request failed.");
+  return payload.answer;
+}
 
 function updateAiStatusText(){
   const hasTextDetector = typeof window.TextDetector === "function";
-  $("aiStatus").textContent = aiVisionReady
+  $("aiStatus").textContent = cloudAIReady
+    ? `Gemini AI ready for long notes, files, and handwritten photos (${cloudAIStatus.textModel}).`
+    : aiVisionReady
     ? "On-device AI + Vision ready. Reads files, note photos, and camera snaps locally."
     : aiReady
     ? `On-device AI ready for notes & files.${hasTextDetector ? " Browser TextDetector ready for photos." : " Photo analyzer ready."}`
@@ -9067,6 +8946,7 @@ function updateAiStatusText(){
 }
 
 async function checkAI(){
+  await checkCloudAI();
   let availability = "unavailable";
   let visionAvailability = "unavailable";
   const withTimeout = p => Promise.race([
@@ -9239,12 +9119,18 @@ async function runTutor(tool){
   stopAI();
   const job = new AbortController();
   activeJob = job;
-  $("cancelAI").hidden = !aiReady && !aiVisionReady;
+  $("cancelAI").hidden = !aiReady && !aiVisionReady && !cloudAIReady;
 
   let result;
   let source;
   try{
-    if(tool === "analyze" && !aiReady && !aiVisionReady){
+    if(cloudAIReady){
+      $("answer").hidden = true;
+      $("answerSkeleton").hidden = false;
+      $("answerSource").textContent = "Gemini AI · Reading and simplifying your material";
+      result = await generateCloudAnswer(text, tool, question, job.signal, ctx.images);
+      source = "Generated by Gemini AI";
+    }else if(tool === "analyze" && !aiReady && !aiVisionReady){
       result = buildDataAnalysisReport(note);
       source = `Quick offline mode · Analyzed ${ctx.activeAtts.length ? ctx.activeAtts.length + " attachment(s)" : "note"}`;
     }else if(aiVisionReady && ctx.images.length){
@@ -9499,82 +9385,19 @@ function renderExtras(){
   $("heatmap").setAttribute("aria-label", summary);
   renderExam();
   renderXp();
-  renderCard();
-}
-
-function loadCards(){
-  const saved = readStorage(currentDataKey()+":cards");
-  try{const data = saved.ok && JSON.parse(saved.value);if(data && data.cards)return data;}catch(e){}
-  return {cards:[], reviews:{}};
-}
-function storeCards(data){
-  if(!writeStorage(currentDataKey()+":cards", JSON.stringify(data)))toast("Couldn’t save your cards.");
 }
 function renderXp(){
-  let xp = 0;
-  Object.values(state.days).forEach(d=>{xp += focused(d) + completed(d)*10 + (d.won ? 50 : 0);});
-  const data = loadCards();
-  Object.values(data.reviews).forEach(n=>{xp += n*2;});
-  $("xpLine").textContent = `Level ${Math.floor(xp/200)+1}, ${xp % 200} of 200 XP to the next level`;
+  const progressState = progression();
+  const rank = profileRank();
+  $("xpLine").textContent = `Level ${progressState.level}, ${progressState.xpInLevel} of 200 XP to the next level${rank ? ` · ${rank} badge` : " · Earn your Bronze badge"}`;
   const d = day();
   $("challenges").textContent = "";
-  [["Focus for 25 minutes", focused(d), 25], ["Finish 2 tasks", completed(d), 2], ["Review 5 flashcards", data.reviews[today] || 0, 5]].forEach(([name, have, goal])=>{
+  [["Focus for 25 minutes", focused(d), 25], ["Finish 2 tasks", completed(d), 2], ["Complete a daily target", d.won ? 1 : 0, 1]].forEach(([name, have, goal])=>{
     const li = document.createElement("li");
     li.textContent = `${name}: ${have >= goal ? "done" : `${have} of ${goal}`}`;
     $("challenges").append(li);
   });
 }
-
-// Flashcards: boxes 0 to 5, each with a longer wait. A missed card goes back to box 0.
-function makeCards(text){
-  return text.split(/(?<=[.!?])\s+|\n+/).map(x=>x.trim()).filter(x=>x.length > 25 && x.length < 240).map(x=>{
-    const def = x.match(/^(.{3,60}?)\s+(is|are|means|refers to)\s+(.+)$/i);
-    if(def)return {q:`Complete this: ${def[1]} ${def[2]} …`, a:def[3]};
-    const word = (x.match(/\p{L}{6,}/gu) || []).sort((a,b)=>b.length-a.length)[0];
-    return word ? {q:x.replace(word, "_____"), a:word} : null;
-  }).filter(Boolean);
-}
-function dueCard(data){return data.cards.find(c=>c.due <= today);}
-function renderCard(){
-  const data = loadCards();
-  const card = dueCard(data);
-  const mistakes = data.cards.filter(c=>c.missed).length;
-  $("cardInfo").textContent = `${data.cards.filter(c=>c.due <= today).length} due, ${mistakes} in your mistake notebook, ${data.cards.length} in total`;
-  $("cardText").textContent = card ? card.q : data.cards.length ? "All reviewed for today." : "Add notes, then make your cards.";
-  $("cardShow").hidden = !card;
-  $("cardRight").hidden = $("cardWrong").hidden = true;
-}
-function gradeCard(right){
-  const data = loadCards();
-  const card = dueCard(data);
-  if(!card)return;
-  card.box = right ? Math.min(5, card.box+1) : 0;
-  card.missed = !right;
-  card.due = right ? shiftDate(today, [0,1,3,7,14,30][card.box]) : today;
-  if(!right)data.cards.push(data.cards.splice(data.cards.indexOf(card), 1)[0]);
-  data.reviews[today] = (data.reviews[today] || 0) + 1;
-  storeCards(data);
-  renderXp();
-  renderCard();
-}
-$("cardMake").onclick = ()=>{
-  const data = loadCards();
-  const known = new Set(data.cards.map(c=>c.q));
-  const fresh = makeCards(buildTutorContext().combinedText).filter(c=>!known.has(c.q)).slice(0, 30);
-  if(!fresh.length){toast("No new cards found. Add a few full sentences to your note.");return;}
-  data.cards.push(...fresh.map(c=>({...c, box:0, due:today})));
-  storeCards(data);
-  renderCard();
-};
-$("cardShow").onclick = ()=>{
-  const card = dueCard(loadCards());
-  if(!card)return;
-  $("cardText").textContent = `${card.q}\nAnswer: ${card.a}`;
-  $("cardShow").hidden = true;
-  $("cardRight").hidden = $("cardWrong").hidden = false;
-};
-$("cardRight").onclick = ()=>gradeCard(true);
-$("cardWrong").onclick = ()=>gradeCard(false);
 
 // Rain-like ambient sound made in the browser, so no audio file is needed
 let ambientAudio = null;
@@ -9596,26 +9419,7 @@ $("ambient").onclick = ()=>{
   $("ambient").textContent = "Stop rain sound";
 };
 
-// Audio overview: two pitches take turns reading the key points of the note
-$("overview").onclick = ()=>{
-  const button = $("overview");
-  const speechApi = window.speechSynthesis;
-  if(!speechApi){toast("This browser can’t read aloud.");return;}
-  if(button.textContent === "Stop overview"){speechApi.cancel();button.textContent = "Play note overview";return;}
-  const ctx = buildTutorContext();
-  if(!ctx.combinedText){toast("Add some notes first.");return;}
-  stopReading();
-  const lines = ["Here are the main points from your note.", ...splitNotes(quickTutor(ctx.combinedText, "summary", "", ctx.sources), 220), "That’s the overview."];
-  button.textContent = "Stop overview";
-  lines.forEach((line,i)=>{
-    const speech = new SpeechSynthesisUtterance(line);
-    speech.pitch = i % 2 ? 0.85 : 1.15;
-    if(i === lines.length-1)speech.onend = ()=>{button.textContent = "Play note overview";};
-    speechApi.speak(speech);
-  });
-};
 window.addEventListener("hashchange", ()=>{
-  $("overview").textContent = "Play note overview";
   if(ambientAudio)$("ambient").click();
 });
 
